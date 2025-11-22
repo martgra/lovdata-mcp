@@ -1,0 +1,20 @@
+services:
+  app:
+    build:
+      args:
+        VARIANT: 3.13-bookworm
+      context: ..
+      dockerfile: .devcontainer/Dockerfile
+    command: sleep infinity
+    user: vscode
+    volumes:
+    - ../:/workspace:cached
+    - lovdata_mcp_extensions:/home/vscode/.vscode-server/extensions
+    - lovdata_mcp_commandhistory:/home/vscode/commandhistory
+    - lovdata_mcp_cache:/home/vscode/.cache
+    - /workspace/.venv
+version: '3.8'
+volumes:
+  lovdata_mcp_cache: null
+  lovdata_mcp_commandhistory: null
+  lovdata_mcp_extensions: null
